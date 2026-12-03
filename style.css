@@ -1,0 +1,705 @@
+/* ==============================
+   1. サイト全体の基本設定
+   ============================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #29251f;
+  background-color: #faf9f7;
+  font-family: "Manrope", sans-serif;
+  line-height: 1.7;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.section-wrap {
+  width: min(1120px, 90%);
+  margin: 0 auto;
+}
+
+/* ==============================
+   2. ヘッダー
+   ============================== */
+.site-header {
+  position: relative;
+  background-color: #fff;
+  border-bottom: 1px solid #eee9e1;
+}
+
+.announcement {
+  padding: 7px 15px;
+  color: #fff;
+  background-color: #765c31;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.header-inner {
+  width: min(1200px, 92%);
+  min-height: 82px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  color: #29251f;
+  font-family: "EB Garamond", serif;
+  font-size: 30px;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+}
+
+.logo span {
+  display: block;
+  margin-top: 4px;
+  color: #8c8172;
+  font-family: "Manrope", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.main-nav a:hover,
+.footer-inner a:hover {
+  color: #9a773d;
+}
+
+.header-icons {
+  width: 50px;
+  height: 50px;
+  background-color: #765c32;
+  position: relative;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.header-icons span {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background-color: white;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.header-icons span:first-child {
+  top: 15px;
+}
+
+.header-icons span:last-child {
+  top: 35px;
+}
+
+.open .header-icons span:first-child {
+  top: 50%;
+  left: 10%;
+  transform: rotate(-315deg);
+  background-color: white;
+}
+
+.open .header-icons span:last-child {
+  top: 50%;
+  left: 10%;
+  transform: rotate(315deg);
+  background-color: white;
+}
+
+nav {
+  left: -1000px;
+  /* display: none; */
+  position: absolute;
+  /* transition: 0.5s; */
+  padding-top: 100px;
+  padding-left: 30px;
+}
+
+.open nav {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 50vh;
+  padding: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.open nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.open nav li {
+  list-style: none;
+}
+
+.open .main-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.open #mask {
+  background-color: black;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0.7;
+  display: block;
+}
+
+#mask {
+  display: none;
+  z-index: 2;
+}
+
+/* ==============================
+   3. メインビジュアル
+   ============================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #92713d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.hero h1 {
+  margin: 0 0 22px;
+  font-family: "EB Garamond", serif;
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 400;
+  line-height: 1.35;
+  font-size: 45px;
+}
+
+.hero h1 em {
+  color: #92713d;
+  font-style: normal;
+}
+
+.hero-description {
+  margin-bottom: 28px;
+  color: #6d655b;
+  font-size: 14px;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 24px;
+  border: 1px solid #765c31;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.button-primary {
+  color: #fff;
+  background-color: #765c31;
+}
+
+.button-primary:hover {
+  color: #765c31;
+  background-color: #fff;
+}
+
+.text-link {
+  color: #6d655b;
+  font-size: 12px;
+}
+
+.small-note {
+  margin-top: 25px;
+  color: #8c8172;
+  font-size: 11px;
+}
+
+.hero-image-area {
+  position: relative;
+}
+
+.hero-image {
+  width: 100%;
+  height: 470px;
+  object-fit: cover;
+}
+
+.image-caption {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  left: 15px;
+  padding: 13px 16px;
+  background-color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+}
+
+.image-caption span,
+.image-caption strong {
+  display: block;
+}
+
+.image-caption span {
+  color: #8c8172;
+  font-size: 10px;
+}
+
+/* ==============================
+   4. 3つの安心ポイント
+   ============================== */
+.benefits {
+  /* display: grid; */
+  /* grid-template-columns: repeat(3, 1fr); */
+  gap: 70px;
+  display: flex;
+  justify-content: space-between;
+  padding: 28px 0;
+  border-top: 1px solid #e8e0d5;
+  border-bottom: 1px solid #e8e0d5;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  /* justify-content: space-between; */
+  gap: 14px;
+}
+
+.benefit-icon {
+  color: #92713d;
+  font-size: 30px;
+}
+
+.benefit h2 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.benefit p {
+  margin: 3px 0 0;
+  color: #81776b;
+  font-size: 11px;
+}
+
+/* ==============================
+   5. 各セクション共通
+   ============================== */
+.content-section {
+  padding-top: 85px;
+  padding-bottom: 85px;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.section-heading h2,
+.contact-section h2 {
+  margin: 0 0 10px;
+  font-family: "EB Garamond", serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.section-heading > p:last-child {
+  color: #81776b;
+  font-size: 13px;
+}
+
+/* ==============================
+   6. 購入の3ステップ
+   ============================== */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.info-card {
+  padding: 28px;
+  background-color: #fff;
+  border: 1px solid #eee9e1;
+}
+
+.step-number {
+  color: #b49a70;
+  font-family: "EB Garamond", serif;
+  font-size: 38px;
+}
+
+.info-card h3,
+.promise-card h3,
+.review-card h3 {
+  font-size: 16px;
+}
+
+.info-card p,
+.promise-card p,
+.review-card p {
+  color: #6d655b;
+  font-size: 13px;
+}
+
+.info-card small {
+  color: #92713d;
+  font-size: 11px;
+}
+
+/* ==============================
+   7. 商品一覧
+   ============================== */
+.product-section,
+.review-section {
+  background-color: #f2efea;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.product-card {
+  padding: 18px;
+  background-color: #fff;
+}
+
+.product-image-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: #f2efea;
+}
+
+.product-image-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.product-card:hover .product-image-wrap img {
+  transform: scale(1.04);
+}
+
+.product-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 5px 9px;
+  color: #fff;
+  background-color: #765c31;
+  font-size: 10px;
+}
+
+.product-meta,
+.product-note {
+  color: #8c8172;
+  font-size: 10px;
+}
+
+.product-card h3 {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.price {
+  color: #765c31;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.price small {
+  display: block;
+  color: #8c8172;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.select-label {
+  display: block;
+  margin: 15px 0 5px;
+  font-size: 11px;
+}
+
+.product-card select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd4c8;
+  background-color: #fff;
+  font: inherit;
+}
+
+.button-full {
+  display: block;
+  margin-top: 15px;
+}
+
+/* ==============================
+   8. 4つの安心サポート
+   ============================== */
+.promise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.promise-card {
+  padding: 25px;
+  background-color: #fff;
+  border: 1px solid #eee9e1;
+}
+
+.promise-card > span {
+  color: #92713d;
+  font-size: 28px;
+}
+
+/* ==============================
+   9. お客様レビュー
+   ============================== */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.review-card {
+  padding: 25px;
+  background-color: #fff;
+}
+
+.review-card .stars {
+  color: #a68143;
+  letter-spacing: 0.15em;
+}
+
+.review-card small {
+  color: #8c8172;
+  font-size: 11px;
+}
+
+/* ==============================
+   10. お問い合わせ
+   ============================== */
+.contact-section {
+  margin-top: 80px;
+  margin-bottom: 80px;
+  padding: 60px 25px;
+  background-color: #eee8df;
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-size: 34px;
+}
+
+.contact-section > p:not(.eyebrow) {
+  max-width: 650px;
+  margin: 15px auto 25px;
+  color: #6d655b;
+  font-size: 13px;
+}
+
+.contact-section small {
+  display: block;
+  margin-top: 12px;
+  color: #81776b;
+  font-size: 11px;
+}
+
+/* ==============================
+   11. フッター
+   ============================== */
+.site-footer {
+  padding: 45px 5% 18px;
+  color: #eee9e1;
+  background-color: #302c26;
+}
+
+.footer-inner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 35px;
+}
+
+.footer-logo {
+  color: #fff;
+}
+
+.footer-inner h2 {
+  font-size: 13px;
+}
+
+.footer-inner p,
+.footer-inner a:not(.logo) {
+  display: block;
+  color: #c8beb1;
+  font-size: 11px;
+}
+
+.copyright {
+  margin: 35px 0 0;
+  padding-top: 15px;
+  border-top: 1px solid #514a40;
+  color: #a99f92;
+  text-align: center;
+  font-size: 10px;
+}
+
+/* ==============================
+   12. スマートフォン向け表示
+   ============================== */
+@media (max-width: 970px) {
+  .hero h1 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 800px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .hero-image {
+    height: 360px;
+  }
+
+  .steps-grid,
+  .products-grid,
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits {
+    flex-direction: column;
+  }
+
+  .promise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefit {
+    justify-content: flex-start;
+  }
+
+  .content-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 515px) {
+  .section-heading span {
+    display: block;
+  }
+
+  .contact-section h2 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 450px) {
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+
+  .contact-section h2 {
+    font-size: 20px;
+  }
+
+  .announcement span {
+    display: block;
+  }
+}
+
+@media (max-width: 360px) {
+  .button-primary span {
+    display: block;
+  }
+}
